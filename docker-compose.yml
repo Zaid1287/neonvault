@@ -5,6 +5,7 @@ services:
     ports:
       - "8080:80"
     environment:
-      # Override the flag here for a real deployment / event.
-      FLAG: "HTB{n30n_v4ult_sqli_2_lfi_2_rce_pwn3d}"
+      # Flag is REQUIRED at runtime from the host env. No value is stored here.
+      #   FLAG='HTB{...}' docker compose up --build -d
+      FLAG: ${FLAG:?set FLAG, e.g.  FLAG='HTB{...}' docker compose up}
     restart: unless-stopped

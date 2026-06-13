@@ -13,7 +13,8 @@
 
 ```bash
 docker build -t neonvault-ctf .
-docker run -d --rm -p 8080:80 -e FLAG='HTB{n30n_v4ult_sqli_2_lfi_2_rce_pwn3d}' neonvault-ctf
+# FLAG is required at runtime — the container won't start without it.
+docker run -d --rm -p 8080:80 -e FLAG='HTB{your_flag_here}' neonvault-ctf
 ```
 
 ---
@@ -188,7 +189,7 @@ Output:
 PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
 64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.041 ms
 ...
-HTB{n30n_v4ult_sqli_2_lfi_2_rce_pwn3d}
+HTB{whatever_FLAG_the_organizer_set}
 ```
 
 **Flag captured.** 🚩

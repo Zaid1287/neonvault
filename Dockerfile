@@ -17,8 +17,10 @@ RUN mkdir -p /var/www/data \
     && chown -R www-data:www-data /var/www/data /var/www/html \
     && chmod +x /usr/local/bin/entrypoint.sh
 
-# Default flag. Override at runtime:  docker run -e FLAG='HTB{your_flag}' ...
-ENV FLAG="HTB{n30n_v4ult_sqli_2_lfi_2_rce_pwn3d}"
+# The flag is injected ONLY at runtime via the FLAG env var. No default is baked
+# into the image. The container refuses to start unless FLAG is supplied:
+#   docker run -e FLAG='HTB{your_flag}' ...
+ENV FLAG=""
 
 EXPOSE 80
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

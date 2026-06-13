@@ -1,6 +1,13 @@
 #!/bin/bash
 set -e
 
+# Flag is a pure runtime variable — refuse to start without it.
+if [ -z "${FLAG:-}" ]; then
+    echo "[entrypoint] ERROR: FLAG env var is not set." >&2
+    echo "[entrypoint] Run with:  docker run -e FLAG='HTB{...}' -p 8080:80 neonvault-ctf" >&2
+    exit 1
+fi
+
 # Seed the SQLite DB (idempotent)
 php /var/www/init_db.php || true
 

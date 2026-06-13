@@ -21,15 +21,16 @@ recon (robots.txt + HTML comment)
 docker build -t neonvault-ctf .
 docker run -d --rm -p 8080:80 -e FLAG='HTB{your_custom_flag}' neonvault-ctf
 
-# or with compose
-docker compose up --build -d
+# or with compose (FLAG comes from your host env)
+FLAG='HTB{your_custom_flag}' docker compose up --build -d
 ```
 
 Then browse to <http://localhost:8080>.
 
-The flag is supplied **only** via the `FLAG` environment variable (a default is
-baked into the image for local testing; override with `-e FLAG=...`). It is not
-written to any file — it must be recovered by executing code in the container.
+The flag is supplied **only** via the `FLAG` environment variable. **No default
+is baked into the image** — the container refuses to start unless you pass
+`-e FLAG=...`. The flag is never written to any file; it must be recovered by
+executing code in the running container.
 
 ## Files
 
