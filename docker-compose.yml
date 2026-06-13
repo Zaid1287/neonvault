@@ -1,0 +1,10 @@
+services:
+  neonvault:
+    build: .
+    image: neonvault-ctf:latest
+    ports:
+      - "8080:80"
+    environment:
+      # Override the flag here for a real deployment / event.
+      FLAG: "HTB{n30n_v4ult_sqli_2_lfi_2_rce_pwn3d}"
+    restart: unless-stopped

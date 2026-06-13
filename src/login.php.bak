@@ -1,0 +1,25 @@
+<?php
+session_start();
+require_once __DIR__ . '/config.php';
+
+$err = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $user = $_POST['username'] ?? '';
+    $pass = $_POST['password'] ?? '';
+
+    $db = new PDO('sqlite:' . DB_PATH);
+
+    // FIXME: parameterize before prod — building the query by string concat for now
+    $sql = "SELECT * FROM users WHERE username='$user' AND password='" . md5($pass) . "'";
+    $row = $db->query($sql)->fetch(PDO::FETCH_ASSOC);
+
+    if ($row) {
+        $_SESSION['user'] = $row['username'];
+        $_SESSION['role'] = $row['role'];
+        header('Location: dashboard.php');
+        exit;
+    }
+    $err = 'Invalid credentials';
+}
+?>
+<!-- HTML omitted in backup -->

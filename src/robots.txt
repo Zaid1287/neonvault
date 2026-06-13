@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /login.php.bak
+Disallow: /dashboard.php
+Disallow: /admin.php
